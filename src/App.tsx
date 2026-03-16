@@ -78,7 +78,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-100 font-sans text-gray-800 max-w-md mx-auto overflow-hidden relative shadow-2xl">
+    <div className="min-h-[100dvh] bg-gray-100 font-sans text-gray-800 max-w-md mx-auto overflow-hidden relative shadow-2xl flex flex-col">
       <AnimatePresence mode="wait">
         <motion.div
           key={screen}
@@ -86,7 +86,7 @@ export default function App() {
           animate={{ opacity: 1, x: 0 }}
           exit={{ opacity: 0, x: -20 }}
           transition={{ duration: 0.2 }}
-          className="h-full"
+          className="flex-1 flex flex-col"
         >
           {renderScreen()}
         </motion.div>
@@ -142,9 +142,9 @@ function BalanceCard({ balance, showEye = true }: { balance: string, showEye?: b
 
 function HomeScreen({ onSendMoney, onStatement, balance }: { onSendMoney: () => void, onStatement: () => void, balance: string }) {
   return (
-    <div className="flex flex-col h-screen bg-[#F4F7F6]">
+    <div className="flex flex-col h-full bg-[#F4F7F6]">
       {/* Header */}
-      <div className="bg-[#3BB143] pt-4 pb-12 px-4 rounded-b-[40px] relative">
+      <div className="bg-[#3BB143] pt-4 pb-12 px-4 rounded-b-[40px] relative shrink-0">
         <div className="flex items-center justify-between mb-6">
           <div className="flex items-center gap-3">
             <div className="relative">
@@ -171,7 +171,7 @@ function HomeScreen({ onSendMoney, onStatement, balance }: { onSendMoney: () => 
         </div>
       </div>
 
-      <div className="flex-1 overflow-y-auto pt-12 pb-24 px-4 space-y-6">
+      <div className="flex-1 overflow-y-auto pt-12 pb-24 px-4 space-y-4">
         {/* Main Actions */}
         <div className="bg-white rounded-2xl p-4 shadow-sm grid grid-cols-4 gap-4">
           <ActionItem icon={<Smartphone className="text-green-600" />} label="Load Money" />
@@ -181,9 +181,9 @@ function HomeScreen({ onSendMoney, onStatement, balance }: { onSendMoney: () => 
         </div>
 
         {/* Utility & Bill Payments */}
-        <div className="bg-white rounded-2xl p-6 shadow-sm">
-          <h2 className="text-lg font-bold mb-6 text-gray-700">Utility & Bill Payments</h2>
-          <div className="grid grid-cols-4 gap-y-8 gap-x-4">
+        <div className="bg-white rounded-2xl p-5 shadow-sm">
+          <h2 className="text-base font-bold mb-4 text-gray-700">Utility & Bill Payments</h2>
+          <div className="grid grid-cols-4 gap-y-6 gap-x-2">
             <ActionItem icon={<Smartphone className="text-blue-500" />} label="Topup & Data" />
             <ActionItem icon={<Zap className="text-yellow-500" />} label="Electricity" />
             <ActionItem icon={<Droplets className="text-blue-400" />} label="Khanepani" />
@@ -192,17 +192,17 @@ function HomeScreen({ onSendMoney, onStatement, balance }: { onSendMoney: () => 
             <ActionItem icon={<History className="text-red-400" />} label="Traffic Fine Payment" />
             <ActionItem icon={<User className="text-green-400" />} label="Education Fee" />
             <div className="flex flex-col items-center justify-center">
-              <div className="w-12 h-12 bg-gray-50 rounded-full flex items-center justify-center">
-                <ChevronRight className="w-6 h-6 text-green-600" />
+              <div className="w-10 h-10 bg-gray-50 rounded-full flex items-center justify-center">
+                <ChevronRight className="w-5 h-5 text-green-600" />
               </div>
             </div>
           </div>
         </div>
 
         {/* Travels & Ticketing */}
-        <div className="bg-white rounded-2xl p-6 shadow-sm">
-          <h2 className="text-lg font-bold mb-6 text-gray-700">Travels & Ticketing</h2>
-          <div className="grid grid-cols-4 gap-y-8 gap-x-4">
+        <div className="bg-white rounded-2xl p-5 shadow-sm">
+          <h2 className="text-base font-bold mb-4 text-gray-700">Travels & Ticketing</h2>
+          <div className="grid grid-cols-4 gap-y-6 gap-x-2">
             <ActionItem icon={<Plane className="text-blue-500" />} label="Airlines" />
             <ActionItem icon={<Plane className="text-green-500 rotate-45" />} label="Intl Airlines" />
             <ActionItem icon={<Hotel className="text-orange-500" />} label="Hotels" />
@@ -212,14 +212,14 @@ function HomeScreen({ onSendMoney, onStatement, balance }: { onSendMoney: () => 
       </div>
 
       {/* Bottom Navigation */}
-      <div className="bg-white border-t border-gray-100 py-3 px-6 flex items-center justify-between fixed bottom-0 left-0 right-0 max-w-md mx-auto">
+      <div className="bg-white border-t border-gray-100 py-2 px-6 flex items-center justify-between fixed bottom-0 left-0 right-0 max-w-md mx-auto z-50">
         <NavItem icon={<HomeIcon className="w-6 h-6 text-green-600" />} label="Home" active />
         <button onClick={onStatement}>
           <NavItem icon={<History className="w-6 h-6 text-gray-400" />} label="Statement" />
         </button>
-        <div className="relative -top-8">
-          <div className="w-16 h-16 bg-green-600 rounded-full flex items-center justify-center shadow-lg border-4 border-white">
-            <QrCode className="w-8 h-8 text-white" />
+        <div className="relative -top-6">
+          <div className="w-14 h-14 bg-green-600 rounded-full flex items-center justify-center shadow-lg border-4 border-white">
+            <QrCode className="w-7 h-7 text-white" />
           </div>
         </div>
         <NavItem icon={<HelpCircle className="w-6 h-6 text-gray-400" />} label="Support" />
@@ -371,9 +371,9 @@ function SendMoneyAmount({ onBack, onContinue, balance, amount, setAmount }: {
   };
 
   return (
-    <div className="flex flex-col h-screen bg-white">
-      <div className="bg-[#3BB143] pt-6 pb-12 px-4 rounded-b-[40px] relative">
-        <div className="flex items-center gap-6 mb-6">
+    <div className="flex flex-col h-full bg-white overflow-hidden">
+      <div className="bg-[#3BB143] pt-4 pb-10 px-4 rounded-b-[40px] relative shrink-0">
+        <div className="flex items-center gap-6 mb-4">
           <button onClick={onBack} className="p-2">
             <ArrowLeft className="w-6 h-6 text-white" />
           </button>
@@ -384,54 +384,55 @@ function SendMoneyAmount({ onBack, onContinue, balance, amount, setAmount }: {
         </div>
       </div>
 
-      <div className="flex-1 pt-12 px-4 flex flex-col">
-        <div className="bg-white rounded-2xl p-4 shadow-sm border border-gray-100 mb-4">
-          <div className="flex items-center justify-between">
-            <div>
-              <h2 className="text-lg font-bold text-gray-800">Ga***** Belbase</h2>
-              <p className="text-xs text-gray-500">eSewa ID - +9779764684189</p>
-            </div>
-            <div className="flex items-center gap-2">
-              <span className="text-xs font-bold text-gray-500">Use eScrow Service</span>
-              <HelpCircle className="w-4 h-4 text-green-600" />
-              <div className="w-10 h-5 bg-gray-300 rounded-full relative">
-                <div className="absolute right-1 top-1 w-3 h-3 bg-white rounded-full"></div>
+      <div className="flex-1 pt-10 px-4 flex flex-col justify-between overflow-y-auto">
+        <div className="space-y-4">
+          <div className="bg-white rounded-2xl p-4 shadow-sm border border-gray-100">
+            <div className="flex items-center justify-between">
+              <div>
+                <h2 className="text-base font-bold text-gray-800">Ga***** Belbase</h2>
+                <p className="text-[10px] text-gray-500">eSewa ID - +9779764684189</p>
+              </div>
+              <div className="flex items-center gap-2">
+                <span className="text-[10px] font-bold text-gray-500">Escrow</span>
+                <div className="w-8 h-4 bg-gray-200 rounded-full relative">
+                  <div className="absolute right-1 top-0.5 w-3 h-3 bg-white rounded-full"></div>
+                </div>
               </div>
             </div>
           </div>
-        </div>
 
-        <div className="flex-1 flex flex-col items-center justify-center">
-          <div className="flex items-center gap-4 border-b-2 border-green-600 pb-2 w-full max-w-[240px] justify-center">
-            <span className="text-3xl font-bold text-green-600">रु.</span>
-            <span className="text-4xl font-bold text-gray-800">{amount}</span>
+          <div className="flex flex-col items-center justify-center py-4">
+            <div className="flex items-center gap-2 border-b-2 border-green-600 pb-1 w-full max-w-[200px] justify-center">
+              <span className="text-2xl font-bold text-green-600">रु.</span>
+              <span className="text-3xl font-bold text-gray-800">{amount}</span>
+            </div>
+            <p className="text-xs text-gray-400 mt-2">Send Amount</p>
           </div>
-          <p className="text-sm text-gray-400 mt-4">Send Amount</p>
         </div>
 
         {/* Keypad */}
-        <div className="grid grid-cols-3 gap-y-2 gap-x-8 mb-8">
+        <div className="grid grid-cols-3 gap-y-1 gap-x-6 py-2">
           {[1, 2, 3, 4, 5, 6, 7, 8, 9, '.', 0, 'back'].map((key) => (
             <button 
               key={key}
               onClick={() => handleKeyPress(key.toString())}
-              className="h-14 flex items-center justify-center text-2xl font-semibold text-gray-700 active:bg-gray-100 rounded-full transition-colors disabled:opacity-50"
+              className="h-12 flex items-center justify-center text-xl font-semibold text-gray-700 active:bg-gray-100 rounded-full transition-colors disabled:opacity-50"
               disabled={isLoading}
             >
-              {key === 'back' ? <History className="w-6 h-6 rotate-180" /> : key}
+              {key === 'back' ? <History className="w-5 h-5 rotate-180" /> : key}
             </button>
           ))}
         </div>
 
-        <div className="px-4 pb-8">
+        <div className="pb-6">
           <button 
             onClick={handleContinue}
             disabled={isLoading}
-            className="w-full bg-[#3BB143] text-white font-bold py-4 rounded-xl shadow-lg active:scale-95 transition-transform flex items-center justify-center gap-3 disabled:bg-green-400"
+            className="w-full bg-[#3BB143] text-white font-bold py-3.5 rounded-xl shadow-lg active:scale-95 transition-transform flex items-center justify-center gap-3 disabled:bg-green-400"
           >
             {isLoading ? (
               <>
-                <RefreshCw className="w-6 h-6 animate-spin" />
+                <RefreshCw className="w-5 h-5 animate-spin" />
                 <span>PROCESSING...</span>
               </>
             ) : (
